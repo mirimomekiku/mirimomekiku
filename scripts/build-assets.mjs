@@ -229,8 +229,6 @@ function taskbar(w, y, { task = 'mirimomekiku.exe', place = 'Cagayan de Oro, Phi
   let out = raised(0, y, w, 40, { b: 1 }) + r(0, y + 1, w, 1, C.white);
   // location panel (replaces the Start button)
   out += sunken(6, y + 6, 238, 29) + glyph('pin', 13, y + 11, 2, C.maroon) + fixed(36, y + 25, 13, 7.4, C.black, place);
-  out += r(252, y + 6, 2, 29, C.gray) + r(254, y + 6, 1, 29, C.white);
-  out += sunken(262, y + 6, 176, 29, { fill: C.light }) + r(270, y + 14, 12, 12, C.navy) + r(272, y + 18, 8, 6, C.white) + fixed(288, y + 25, 13, 7.4, C.black, task);
   const tw = 150, tx = w - tw - 6;
   out += sunken(tx, y + 6, tw, 29);
   for (let i = 0; i < 4; i++) out += '<g style="transform-origin:0 ' + (y + 27) + 'px" class="vol"><rect x="' + (tx + 10 + i * 5) + '" y="' + (y + 27 - 4 - i * 3) + '" width="3" height="' + (4 + i * 3) + '" fill="' + C.navy + '" style="animation-delay:-' + (i * 0.35) + 's"/></g>';
@@ -286,7 +284,7 @@ function hero() {
 // =====================================================================================
 function projects() {
   begin();
-  const W = 620, T = 14;
+  const W = 880, T = 14;
   const items = [
     { name: 'AdaptiveHub LMS', d: ['Learning that adapts to', 'every student.'], s: 'Laravel · Flutter · MySQL', col: C.teal, g: 'book' },
     { name: 'Whipo', d: ['Marketplace for trusted', 'local service providers.'], s: 'Flutter · GetX', col: C.green, g: 'house' },
@@ -295,7 +293,7 @@ function projects() {
     { name: 'Yurlungr', d: ['Coding agents in your', 'pocket, on Android.'], s: 'Kotlin · Compose · ACP', col: C.maroon, g: 'prompt' },
     { name: 'AniESP32', d: ['Pocket ninja-pet for the', 'ESP32 touchscreen.'], s: 'PlatformIO · Arduino', col: C.silver, g: 'ninja', ink: C.black },
   ];
-  const cols = 2, cw = 296, ch = 124, gx0 = 10, gy0 = 66, rows = 3;
+  const cols = 3, cw = 286, ch = 124, gx0 = 10, gy0 = 66, rows = 2;
   const H = gy0 + rows * ch + 40;
   let body = windowFrame(0, 0, W, H, 'Projects - C:\\mirimomekiku\\work');
   body += r(4, 34, W - 8, H - 38, C.silver) + menuBar(12, 34, ['File', 'Edit', 'View', 'Go', 'Help']);
@@ -367,7 +365,21 @@ function about() {
     }
     y += 44;
   }
-  const wellH = y - wellTop - 4, gbH = wellH + 32, H = gbY + gbH + 52;
+  const Wt = C.white, Yl = C.yellow;
+  const paras = [
+    [[['I am a passionate developer from the', Wt]], [['Philippines', Yl], [' building high-performance web', Wt]], [['and mobile experiences.', Wt]]],
+    [[['I build ', Wt], ['mobile apps', Yl], [', web platforms and the', Wt]], [['APIs behind them with ', Wt], ['Flutter', Yl], [', ', Wt], ['React', Yl], [',', Wt]], [['TypeScript', Yl], [' and ', Wt], ['Laravel', Yl], [', from ', Wt], ['Cagayan de Oro', Yl], ['.', Wt]]],
+    [[['Professionally since ', Wt], ['2023', Yl], [': freelance first,', Wt]], [['then ', Wt], ['Antimony Technologies', Yl], [' (Whipo) and', Wt]], [['Oronikola', Yl], [' (AdaptiveHub).', Wt]]],
+    [[['I care about ', Wt], ['performance', Yl], [', ', Wt], ['accessibility', Yl], [' and', Wt]], [['apps that still work ', Wt], ['offline', Yl], ['.', Wt]]],
+  ];
+  const bullets = [
+    ['folder', C.cyan, [['Working on ', Wt], ['AdaptiveHub / Whipo', Yl]], null],
+    ['grid', C.lime, [['Building ', Wt], ['Retro 95 Launcher', Yl]], 'Android home launcher, Neo-95 look'],
+    ['prompt', C.magenta, [['Mastering ', Wt], ['Kotlin', Yl], [' + ', Wt], ['Jetpack Compose', Yl]], null],
+    ['heart', C.red, [['Love ', Wt], ['pixel art', Yl], [' and ', Wt], ['game design', Yl]], null],
+  ];
+  const leftNeed = 30 + paras.reduce((a, p) => a + p.length * 20 + 12, 0) + 8 + bullets.length * 28 + 18 + 40;
+  const wellH = Math.max(y - wellTop - 4, leftNeed), gbH = wellH + 32, H = gbY + gbH + 52;
   let body = windowFrame(0, 0, W, H, 'About_Me.txt - Notepad');
   body += r(4, 34, W - 8, H - 38, C.silver);
 
@@ -378,17 +390,10 @@ function about() {
   const tx = lx + 24, adv = 7.6;
   const seg = (x, yy, parts, size = 14) => { let cx = x, o = ''; for (const [t, c] of parts) { o += fixed(cx, yy, size, adv, c, t); cx += t.length * adv; } return o; };
   let ly = wellTop + 30;
-  body += seg(tx, ly, [['I am a passionate developer from the', C.white]]);
-  body += seg(tx, ly + 20, [['Philippines', C.yellow], [' building high-performance web', C.white]]);
-  body += seg(tx, ly + 40, [['and mobile experiences.', C.white]]);
-  const bullets = [
-    ['folder', C.cyan, [['Working on ', C.white], ['AdaptiveHub / Whipo', C.yellow]], null],
-    ['grid', C.lime, [['Building ', C.white], ['Retro 95 Launcher', C.yellow]], 'Android home launcher, Neo-95 look'],
-    ['prompt', C.magenta, [['Mastering ', C.white], ['Kotlin', C.yellow], [' + ', C.white], ['Jetpack Compose', C.yellow]], null],
-    ['heart', C.red, [['Love ', C.white], ['pixel art', C.yellow], [' and ', C.white], ['game design', C.yellow]], null],
-  ];
+  paras.forEach((p) => { p.forEach((ln) => { body += seg(tx, ly, ln); ly += 20; }); ly += 12; });
+  ly += 6;
   CSS.push('.bl{animation:bl 2.4s steps(1) infinite}@keyframes bl{0%{opacity:1}50%{opacity:.25}}');
-  let by = ly + 78;
+  let by = ly + 8;
   bullets.forEach(([g, col, parts, sub], i) => {
     body += '<g class="bl" style="animation-delay:-' + f(i * 0.6) + 's">' + glyph(g, tx, by - 12, 2, col) + '</g>';
     body += seg(tx + 26, by, parts);

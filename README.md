@@ -14,22 +14,17 @@
 
 <br>
 
-<table>
-<tr>
-<td width="68%" valign="top">
+<div align="center">
 
 <img src="assets/projects.svg" alt="Projects: AdaptiveHub LMS, Whipo, Retro 95 Launcher, Checkpoint, Yurlungr and AniESP32" width="100%">
 
-</td>
-<td width="32%" valign="top" align="center">
+<br>
 
-<a href="https://mirimomekiku.space"><img src="assets/btn-portfolio.svg" alt="Portfolio: mirimomekiku.space" width="100%"></a>
-<a href="https://mirimomekiku.space/jhon-lloyd-viernes-cv.pdf"><img src="assets/btn-cv.svg" alt="CV as PDF" width="100%"></a>
-<a href="https://www.linkedin.com/in/jhon-lloyd-viernes/"><img src="assets/btn-linkedin.svg" alt="LinkedIn" width="100%"></a>
+<a href="https://mirimomekiku.space"><img src="assets/btn-portfolio.svg" alt="Portfolio: mirimomekiku.space" width="32%"></a>
+<a href="https://mirimomekiku.space/jhon-lloyd-viernes-cv.pdf"><img src="assets/btn-cv.svg" alt="CV as PDF" width="32%"></a>
+<a href="https://www.linkedin.com/in/jhon-lloyd-viernes/"><img src="assets/btn-linkedin.svg" alt="LinkedIn" width="32%"></a>
 
-</td>
-</tr>
-</table>
+</div>
 
 <div align="center">
 
