@@ -260,7 +260,7 @@ function hero() {
   const tx = wx + 18;
     const st = (name, tag, col) => [
     { t: '> ', c: C.cyan }, { t: name, c: C.white },
-    { t: ' ' + '.'.repeat(30 - name.length - 1) + ' ', c: C.gray }, { t: tag, c: col },
+    { t: ' ' + '.'.repeat(30 - name.length - 1 - (tag.length - 12)) + ' ', c: C.gray }, { t: tag, c: col },
   ];
   const line = (yy, size, adv, segs) => { let cx = tx; let o = ''; for (const sg of segs) { o += fixed(cx, yy, size, adv, sg.c, sg.t); cx += sg.t.length * adv; } return o; };
   body += line(wy + 30, 16, 9, [{ t: 'C:\\> ', c: C.cyan }, { t: 'whoami', c: C.white }]);
@@ -268,7 +268,7 @@ function hero() {
   body += line(wy + 110, 16, 9, [{ t: 'Software Developer · Philippines', c: C.mutedD }]);
   body += line(wy + 148, 16, 9, [{ t: 'C:\\> ', c: C.cyan }, { t: 'type now.txt', c: C.white }]);
   body += line(wy + 174, 16, 9, st('AdaptiveHub + Whipo', '[ SHIPPING ]', C.lime));
-  body += line(wy + 198, 16, 9, st('Kotlin + Jetpack Compose', '[ LEARNING ]', C.cyan));
+  body += line(wy + 198, 16, 9, st('AI agents + harnesses', '[ EXPLORING ]', C.cyan));
   body += line(wy + 222, 16, 9, st('Retro 95 Launcher', '[ BUILDING ]', C.yellow));
   body += line(wy + 250, 16, 9, [{ t: 'C:\\> ', c: C.cyan }]) + r(tx + 5 * 9, wy + 250 - 14, 8, 16, C.yellow);
   body += taskbar(W, WALL);
