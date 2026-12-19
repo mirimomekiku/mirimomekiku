@@ -8,7 +8,7 @@
 
 <div align="center">
 
-<img src="assets/about.svg" alt="About me: a passionate developer from the Philippines building web and mobile experiences, working on AdaptiveHub and Whipo and building Retro 95 Launcher, with my tech stack: Kotlin, Jetpack Compose, Flutter, React, Next.js, Laravel, Node.js, PostgreSQL, Figma, Aseprite and more" width="100%">
+<img src="assets/about.svg" alt="About me: a passionate developer from the Philippines building web and mobile experiences, working on AdaptiveHub and Whipo and building Retro 95 Launcher, with my tech stack: Kotlin, Jetpack Compose, Flutter, React, Next.js, Laravel, Node.js, PostgreSQL, AI coding agents such as Claude, Codex and Gemini, Figma, Aseprite and more" width="100%">
 
 </div>
 

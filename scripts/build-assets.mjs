@@ -338,12 +338,14 @@ function about() {
     ['Mobile', [['Kotlin', '#7F52FF'], ['Jetpack Compose', '#4285F4'], ['Flutter', '#02569B'], ['Dart', '#0175C2'], ['React Native', '#61DAFB'], ['Expo', '#e8e8f4']]],
     ['Frontend & Web', [['React', '#61DAFB'], ['Next.js', '#ffffff'], ['Vite', '#646CFF'], ['React Router', '#CA4245'], ['TypeScript', '#3178C6'], ['Tailwind', '#38B2AC']]],
     ['Backend & Databases', [['Laravel', '#FF2D20'], ['Node.js', '#6DA55F'], ['Fastify', '#e8e8f4'], ['PostgreSQL', '#4A7FB5'], ['MySQL', '#4479A1'], ['Prisma', '#3982CE'], ['Supabase', '#3ECF8E']]],
+    ['Agents & AI-assisted dev', [['Claude', '#D97757'], ['Codex', '#e8e8f4'], ['Gemini', '#8E75B2'], ['Antigravity', '#4285F4'], ['Qwen', '#6950EF'], ['Herdr', '#e8e8f4'], ['Orca', '#00c0c0'], ['DeepSeek', '#5786FE'], ['OpenCode', '#e8e8f4'], ['Cline', '#e8e8f4'], ['OpenClaw', '#FF4D4D'], ['Hermes', '#0091CD'], ['LangGraph', '#7FC8FF']]],
     ['Creative & UI/UX', [['Figma', '#F24E1E'], ['Aseprite', '#7D929E'], ['Photoshop', '#31A8FF'], ['Godot', '#478CBF']]],
   ];
+  const INITIALS = { Photoshop: 'Ps', Codex: 'Cx', Antigravity: 'Ag', Herdr: 'Hd', Orca: 'Or', OpenClaw: 'Oc', Hermes: 'He' };
   const brandIcon = (name, fallback, x, y) => {
     let out = r(x, y, 22, 22, C.midnight) + r(x, y, 22, 22, 'none', 'stroke="' + C.gray + '"');
     const ic = ICONS[name];
-    if (!ic) return out + fixed(x + 3, y + 17, 15, 8, fallback, 'Ps');
+    if (!ic) return out + fixed(x + 3, y + 17, 15, 8, fallback, INITIALS[name] || name.slice(0, 2));
     let hex = '#' + ic.hex;
     const n = parseInt(ic.hex, 16), lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
     if (lum < 0.3) hex = '#ffffff';
@@ -418,7 +420,7 @@ function about() {
   return doc({
     w: W, h: H, body,
     title: 'About me and tech stack',
-    desc: 'A notepad-style window. Left: I am a passionate developer from the Philippines building high-performance web and mobile experiences; working on AdaptiveHub and Whipo, building Retro 95 Launcher, mastering Kotlin and Jetpack Compose, and loving pixel art and game design. Right: tech stack. Mobile: Kotlin, Jetpack Compose, Flutter, Dart, React Native, Expo. Frontend and web: React, Next.js, Vite, React Router, TypeScript, Tailwind. Backend and databases: Laravel, Node.js, Fastify, PostgreSQL, MySQL, Prisma, Supabase. Creative and UI/UX: Figma, Aseprite, Photoshop, Godot.',
+    desc: 'A notepad-style window. Left: I am a passionate developer from the Philippines building high-performance web and mobile experiences; working on AdaptiveHub and Whipo, building Retro 95 Launcher, mastering Kotlin and Jetpack Compose, and loving pixel art and game design. Right: tech stack. Mobile: Kotlin, Jetpack Compose, Flutter, Dart, React Native, Expo. Frontend and web: React, Next.js, Vite, React Router, TypeScript, Tailwind. Backend and databases: Laravel, Node.js, Fastify, PostgreSQL, MySQL, Prisma, Supabase. Agents and AI-assisted development: Claude, Codex, Gemini, Antigravity, Qwen, Herdr, Orca, DeepSeek, OpenCode, Cline, OpenClaw, Hermes, LangGraph. Creative and UI/UX: Figma, Aseprite, Photoshop, Godot.',
   });
 }
 
