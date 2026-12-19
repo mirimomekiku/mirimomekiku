@@ -1,12 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="mirimomekiku, Software Developer: an animated Windows 95 desktop whose terminal types out the current projects" width="100%">
-
-<br>
-
-<a href="https://mirimomekiku.space"><img src="assets/btn-portfolio.svg" alt="Portfolio: mirimomekiku.space" height="46"></a>
-<a href="https://mirimomekiku.space/jhon-lloyd-viernes-cv.pdf"><img src="assets/btn-cv.svg" alt="CV as PDF" height="46"></a>
-<a href="https://www.linkedin.com/in/jhon-lloyd-viernes/"><img src="assets/btn-linkedin.svg" alt="LinkedIn" height="46"></a>
+<img src="assets/hero.svg" alt="mirimomekiku, Software Developer: an animated Windows 95 desktop with a terminal listing the current projects" width="100%">
 
 </div>
 
@@ -20,15 +14,24 @@
 
 <br>
 
-<div align="center">
-
-<img src="assets/stats.svg" alt="Animated tiles counting up to 3,514 commits, 150 active days, 12 projects and 78 performance commits, above a heatmap of commits per day from May 4 to December 11, 2026" width="100%">
-
-<sub>Counts only, from git history across my work projects (May 4 – Dec 11, 2026). More on <a href="https://mirimomekiku.space">mirimomekiku.space</a>.</sub>
-
-<br><br>
+<table>
+<tr>
+<td width="68%" valign="top">
 
 <img src="assets/projects.svg" alt="Projects: AdaptiveHub LMS, Whipo, Retro 95 Launcher, Checkpoint, Yurlungr and AniESP32" width="100%">
+
+</td>
+<td width="32%" valign="top" align="center">
+
+<a href="https://mirimomekiku.space"><img src="assets/btn-portfolio.svg" alt="Portfolio: mirimomekiku.space" width="100%"></a>
+<a href="https://mirimomekiku.space/jhon-lloyd-viernes-cv.pdf"><img src="assets/btn-cv.svg" alt="CV as PDF" width="100%"></a>
+<a href="https://www.linkedin.com/in/jhon-lloyd-viernes/"><img src="assets/btn-linkedin.svg" alt="LinkedIn" width="100%"></a>
+
+</td>
+</tr>
+</table>
+
+<div align="center">
 
 <sub>
 <a href="https://adaptivehub.app">AdaptiveHub</a> ·
@@ -42,5 +45,3 @@ Retro 95 Launcher and Yurlungr are still private.
 </sub>
 
 </div>
-
-<br>

@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'assets');
 fs.mkdirSync(OUT, { recursive: true });
+const ICONS = JSON.parse(fs.readFileSync(path.join(HERE, 'icons.json'), 'utf8')); // simple-icons paths (CC0)
 const FONT = fs.readFileSync(path.join(HERE, 'DotGothic16-subset.woff2')).toString('base64');
 
 // ---- palette: 16 VGA colours + the Neo-95 support tones from core-ui/Tokens.kt
@@ -41,11 +42,15 @@ rect,path,polygon{shape-rendering:crispEdges}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 `;
 
+function grain(w, h) {
+  return `<filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="95" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0.7 0.7 0.7 0 -0.55  0.7 0.7 0.7 0 -0.55  0.7 0.7 0.7 0 -0.55  0 0 0 0 1"/></filter><rect width="${w}" height="${h}" filter="url(#grain)" opacity=".34" style="mix-blend-mode:overlay;pointer-events:none"/>`;
+}
 function doc({ w, h, title, desc, body }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="t d">
 <title id="t">${esc(title)}</title><desc id="d">${esc(desc)}</desc>
 <defs><style>${BASE_CSS}${CSS.join('\n')}</style>${DEFS.join('')}</defs>
 ${body}
+${grain(w, h)}
 </svg>
 `;
 }
@@ -239,8 +244,8 @@ function taskbar(w, y, { task = 'mirimomekiku.exe', tray = 'PHT' } = {}) {
 // =====================================================================================
 function hero() {
   begin();
-  const W = 880, H = 420, T = 17, WALL = 380;
-  CSS.push(DESK_CSS, BLINK_CSS, lineFadeCss(T));
+  const W = 880, H = 420, WALL = 380;
+  CSS.push(DESK_CSS, BLINK_CSS);
   let body = wallpaper(W, WALL, 95);
   // desktop icons
   body += deskIcon({ x: 36, y: 30, label: 'Projects', color: C.teal, g: 'folder', delay: 0, sel: true });
@@ -255,20 +260,20 @@ function hero() {
   body += menuBar(x + 12, y + 34, ['File', 'Edit', 'View', 'Help']);
   const wx = x + 10, wy = y + 58, ww = w - 20, wh = h - 68;
   body += sunken(wx, wy, ww, wh, { fill: C.midnight, b: 2 });
-  const tx = wx + 18, bg = C.midnight;
-  DEFS.push(`<clipPath id="term"><rect x="${wx + 4}" y="${wy + 4}" width="${ww - 8}" height="${wh - 8}"/></clipPath>`);
-  const st = (name, tag, col) => [
+  const tx = wx + 18;
+    const st = (name, tag, col) => [
     { t: '> ', c: C.cyan }, { t: name, c: C.white },
     { t: ' ' + '.'.repeat(30 - name.length - 1) + ' ', c: C.gray }, { t: tag, c: col },
   ];
-  body += typed({ x: tx, y: wy + 30, size: 16, adv: 9, T, bg, clip: 'term', t0: 0.5, t1: 1.6, segs: [{ t: 'C:\\> ', c: C.cyan }, { t: 'whoami', c: C.white }] });
-  body += typed({ x: tx, y: wy + 82, size: 46, adv: 25, T, bg, clip: 'term', t0: 1.9, t1: 3.6, cursor: C.yellow, segs: [{ t: 'mirimomekiku', c: C.yellow }] });
-  body += typed({ x: tx, y: wy + 110, size: 16, adv: 9, T, bg, clip: 'term', t0: 3.9, t1: 5.5, segs: [{ t: 'Software Developer · Philippines', c: C.mutedD }] });
-  body += typed({ x: tx, y: wy + 148, size: 16, adv: 9, T, bg, clip: 'term', t0: 6.0, t1: 7.1, segs: [{ t: 'C:\\> ', c: C.cyan }, { t: 'type now.txt', c: C.white }] });
-  body += typed({ x: tx, y: wy + 174, size: 16, adv: 9, T, bg, clip: 'term', t0: 7.4, t1: 8.4, segs: st('AdaptiveHub + Whipo', '[ SHIPPING ]', C.lime) });
-  body += typed({ x: tx, y: wy + 198, size: 16, adv: 9, T, bg, clip: 'term', t0: 8.5, t1: 9.5, segs: st('Kotlin + Jetpack Compose', '[ LEARNING ]', C.cyan) });
-  body += typed({ x: tx, y: wy + 222, size: 16, adv: 9, T, bg, clip: 'term', t0: 9.6, t1: 10.6, segs: st('Retro 95 Launcher', '[ BUILDING ]', C.yellow) });
-  body += typed({ x: tx, y: wy + 250, size: 16, adv: 9, T, bg, clip: 'term', t0: 11.2, t1: 11.9, last: true, segs: [{ t: 'C:\\> ', c: C.cyan }] });
+  const line = (yy, size, adv, segs) => { let cx = tx; let o = ''; for (const sg of segs) { o += fixed(cx, yy, size, adv, sg.c, sg.t); cx += sg.t.length * adv; } return o; };
+  body += line(wy + 30, 16, 9, [{ t: 'C:\\> ', c: C.cyan }, { t: 'whoami', c: C.white }]);
+  body += line(wy + 82, 46, 25, [{ t: 'mirimomekiku', c: C.yellow }]);
+  body += line(wy + 110, 16, 9, [{ t: 'Software Developer · Philippines', c: C.mutedD }]);
+  body += line(wy + 148, 16, 9, [{ t: 'C:\\> ', c: C.cyan }, { t: 'type now.txt', c: C.white }]);
+  body += line(wy + 174, 16, 9, st('AdaptiveHub + Whipo', '[ SHIPPING ]', C.lime));
+  body += line(wy + 198, 16, 9, st('Kotlin + Jetpack Compose', '[ LEARNING ]', C.cyan));
+  body += line(wy + 222, 16, 9, st('Retro 95 Launcher', '[ BUILDING ]', C.yellow));
+  body += line(wy + 250, 16, 9, [{ t: 'C:\\> ', c: C.cyan }]) + r(tx + 5 * 9, wy + 250 - 14, 8, 16, C.yellow, 'class="blink"');
   body += taskbar(W, WALL);
   return doc({
     w: W, h: H, body,
@@ -278,86 +283,11 @@ function hero() {
 }
 
 // =====================================================================================
-// stats.svg  (numbers and heatmap come from the portfolio's own activity data)
-// =====================================================================================
-const DAILY = {"2026-05-04":2,"2026-05-05":1,"2026-05-06":13,"2026-05-07":9,"2026-05-08":4,"2026-05-11":2,"2026-05-12":5,"2026-05-13":3,"2026-05-14":7,"2026-05-15":7,"2026-05-18":2,"2026-05-25":1,"2026-05-26":4,"2026-05-29":3,"2026-05-30":3,"2026-06-01":4,"2026-06-04":4,"2026-06-05":3,"2026-06-06":3,"2026-06-08":1,"2026-06-15":2,"2026-06-16":3,"2026-06-17":5,"2026-06-18":10,"2026-06-22":8,"2026-06-24":7,"2026-06-26":2,"2026-06-29":5,"2026-06-30":5,"2026-07-01":5,"2026-07-02":5,"2026-07-03":1,"2026-07-06":4,"2026-07-07":3,"2026-07-08":1,"2026-07-09":1,"2026-07-11":18,"2026-07-13":9,"2026-07-14":10,"2026-07-15":14,"2026-07-16":21,"2026-07-17":31,"2026-07-20":5,"2026-07-21":6,"2026-07-22":8,"2026-07-23":34,"2026-07-24":15,"2026-07-25":18,"2026-07-27":21,"2026-07-28":27,"2026-07-30":27,"2026-07-31":22,"2026-08-01":42,"2026-08-03":26,"2026-08-04":11,"2026-08-05":11,"2026-08-06":11,"2026-08-07":17,"2026-08-10":12,"2026-08-11":20,"2026-08-12":50,"2026-08-13":19,"2026-08-14":7,"2026-08-17":21,"2026-08-19":26,"2026-08-20":14,"2026-08-22":2,"2026-08-24":26,"2026-08-25":36,"2026-08-26":18,"2026-08-27":33,"2026-08-28":31,"2026-08-29":25,"2026-09-01":30,"2026-09-02":22,"2026-09-03":1,"2026-09-04":7,"2026-09-05":23,"2026-09-07":2,"2026-09-08":11,"2026-09-09":5,"2026-09-10":22,"2026-09-11":12,"2026-09-12":16,"2026-09-14":6,"2026-09-15":6,"2026-09-16":5,"2026-09-17":21,"2026-09-18":33,"2026-09-21":10,"2026-09-22":34,"2026-09-23":36,"2026-09-24":20,"2026-09-25":7,"2026-09-28":14,"2026-09-29":12,"2026-09-30":33,"2026-10-01":58,"2026-10-02":13,"2026-10-05":26,"2026-10-06":4,"2026-10-08":10,"2026-10-09":1,"2026-10-10":4,"2026-10-12":3,"2026-10-13":7,"2026-10-15":20,"2026-10-16":6,"2026-10-19":1,"2026-10-20":19,"2026-10-21":13,"2026-10-22":39,"2026-10-23":54,"2026-10-24":2,"2026-10-26":24,"2026-10-27":2,"2026-10-29":29,"2026-10-30":51,"2026-10-31":63,"2026-11-03":49,"2026-11-04":31,"2026-11-05":110,"2026-11-06":18,"2026-11-07":37,"2026-11-09":92,"2026-11-10":311,"2026-11-11":137,"2026-11-12":45,"2026-11-13":63,"2026-11-14":129,"2026-11-16":7,"2026-11-17":68,"2026-11-18":12,"2026-11-19":24,"2026-11-20":27,"2026-11-23":11,"2026-11-24":33,"2026-11-25":70,"2026-11-26":3,"2026-11-27":84,"2026-11-28":43,"2026-12-01":32,"2026-12-02":67,"2026-12-03":58,"2026-12-04":4,"2026-12-05":54,"2026-12-07":86,"2026-12-09":41,"2026-12-10":28,"2026-12-11":11};
-
-function stats() {
-  begin();
-  const W = 880, H = 436, T = 10;
-  let body = windowFrame(0, 0, W, H, 'System Properties - git_history.sys');
-  body += r(4, 34, W - 8, H - 38, C.silver);
-  // tiles
-  body += groupbox(14, 42, W - 28, 130, 'Totals');
-  const tiles = [
-    { v: 3514, label: 'commits', col: C.teal },
-    { v: 150, label: 'active days', col: C.navy },
-    { v: 12, label: 'projects', col: C.purple },
-    { v: 78, label: 'perf commits', col: C.maroon },
-  ];
-  const tw = 196, gap = 12, tx0 = 14 + (W - 28 - (tw * 4 + gap * 3)) / 2;
-  tiles.forEach((t, i) => {
-    const x = tx0 + i * (tw + gap), y = 66;
-    body += sunken(x, y, tw, 90, { fill: t.col, b: 2 });
-    body += counter({ x: x + 16, y: y + 54, size: 44, fill: C.yellow, target: t.v, T, start: 0.3 + i * 0.25 });
-    body += fixed(x + 16, y + 78, 15, 8, C.white, t.label);
-    body += r(x + tw - 22, y + 12, 6, 6, C.white, `class="tw" style="animation-delay:-${i * 0.7}s"`);
-  });
-  CSS.push(`.tw{animation:tw 2.4s steps(1) infinite}@keyframes tw{0%{opacity:1}50%{opacity:.15}}`);
-
-  // heatmap
-  const gy = 184, gh = H - gy - 12;
-  body += groupbox(14, gy, W - 28, gh, 'Commits per day · May 4 - Dec 11, 2026');
-  const cell = 21, pitch = 24, gx = 66, top = gy + 50;
-  const start = Date.UTC(2026, 4, 4), DAY = 86400000;
-  const lvl = (n) => (n >= 100 ? 5 : n >= 41 ? 4 : n >= 16 ? 3 : n >= 6 ? 2 : n >= 1 ? 1 : 0);
-  const RAMP = ['#0d0d4d', '#005f66', '#008080', '#00c0c0', '#00ffff', C.yellow];
-  const cols = 32;
-  const months = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  let hm = '';
-  months.forEach((m, i) => {
-    const d = Math.max(0, Math.floor((Date.UTC(2026, 4 + i, 1) - start) / DAY));
-    hm += fixed(gx + Math.floor(d / 7) * pitch, top - 8, 13, 7, C.black, m);
-  });
-  ['Mon', 'Wed', 'Fri'].forEach((d, i) => { hm += fixed(24, top + i * 2 * pitch + 15, 13, 7, C.black, d); });
-  CSS.push(`.cw{animation:cw .5s steps(2) both}@keyframes cw{from{opacity:0}to{opacity:1}}`);
-  CSS.push(`.pk{animation:pk 1.2s steps(1) infinite}@keyframes pk{0%{fill:${C.yellow}}50%{fill:${C.white}}}`);
-  let peak = null;
-  for (let c = 0; c < cols; c++) {
-    let col = '';
-    for (let d = 0; d < 7; d++) {
-      const date = new Date(start + (c * 7 + d) * DAY), key = date.toISOString().slice(0, 10);
-      if (c * 7 + d > 221) continue;
-      const n = DAILY[key] || 0;
-      col += `<rect x="${gx + c * pitch}" y="${top + d * pitch}" width="${cell}" height="${cell}" fill="${RAMP[lvl(n)]}"${n === 311 ? ' class="pk"' : ''}/>`;
-      if (n === 311) peak = { x: gx + c * pitch, y: top + d * pitch };
-    }
-    hm += `<g class="cw" style="animation-delay:${f(c * 0.045)}s">${col}</g>`;
-  }
-  body += hm;
-  // scan bar sweeping across the grid
-  CSS.push(`.sw{animation:sw 5.5s linear infinite}@keyframes sw{0%{transform:translateX(0);opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translateX(${cols * pitch}px);opacity:0}}`);
-  body += `<rect class="sw" x="${gx - 4}" y="${top - 3}" width="6" height="${7 * pitch + 3}" fill="#fff" opacity=".0" style="opacity:0"/>`;
-  body += `<rect class="sw" x="${gx - 4}" y="${top - 3}" width="3" height="${7 * pitch + 3}" fill="${C.cyan}" style="opacity:0;mix-blend-mode:screen"/>`;
-  // legend + peak note
-  const ly = top + 7 * pitch + 14;
-  body += r(gx, ly - 11, 12, 12, C.yellow, 'class="pk"') + fixed(gx + 20, ly, 13, 7, C.black, 'peak day: Nov 10, 311 commits');
-  body += fixed(W - 14 - 6 * 7 - 5 * 18 - 40 - 40, ly, 13, 7, C.black, 'Less');
-  RAMP.forEach((c, i) => { body += r(W - 14 - 40 - 6 * 18 + i * 18 + 6, ly - 11, 14, 14, c); });
-  body += fixed(W - 14 - 34, ly, 13, 7, C.black, 'More');
-  return doc({
-    w: W, h: H, body,
-    title: 'Git history: 3,514 commits in 150 active days',
-    desc: 'Animated stat tiles counting up to 3,514 commits, 150 active days, 12 projects and 78 performance commits, above a pixel heatmap of commits per day from May 4 to December 11, 2026. The busiest day was November 10 with 311 commits.',
-  });
-}
-
-// =====================================================================================
 // projects.svg
 // =====================================================================================
 function projects() {
   begin();
-  const W = 880, T = 14;
+  const W = 620, T = 14;
   const items = [
     { name: 'AdaptiveHub LMS', d: ['Learning that adapts to', 'every student.'], s: 'Laravel · Flutter · MySQL', col: C.teal, g: 'book' },
     { name: 'Whipo', d: ['Marketplace for trusted', 'local service providers.'], s: 'Flutter · GetX', col: C.green, g: 'house' },
@@ -366,13 +296,13 @@ function projects() {
     { name: 'Yurlungr', d: ['Coding agents in your', 'pocket, on Android.'], s: 'Kotlin · Compose · ACP', col: C.maroon, g: 'prompt' },
     { name: 'AniESP32', d: ['Pocket ninja-pet for the', 'ESP32 touchscreen.'], s: 'PlatformIO · Arduino', col: C.silver, g: 'ninja', ink: C.black },
   ];
-  const cw = 286, ch = 124, gx0 = 10, gy0 = 66, rows = 2;
+  const cols = 2, cw = 296, ch = 124, gx0 = 10, gy0 = 66, rows = 3;
   const H = gy0 + rows * ch + 40;
   let body = windowFrame(0, 0, W, H, 'Projects - C:\\mirimomekiku\\work');
   body += r(4, 34, W - 8, H - 38, C.silver) + menuBar(12, 34, ['File', 'Edit', 'View', 'Go', 'Help']);
   body += sunken(8, 58, W - 16, rows * ch + 12, { fill: C.midnight, b: 2 });
   // selection highlight steps through the six items
-  const pos = items.map((_, i) => ({ x: gx0 + 6 + (i % 3) * cw, y: gy0 - 2 + Math.floor(i / 3) * ch }));
+  const pos = items.map((_, i) => ({ x: gx0 + 6 + (i % cols) * cw, y: gy0 - 2 + Math.floor(i / cols) * ch }));
   let kf = '';
   pos.forEach((p, i) => { kf += `${f((i / items.length) * 100)}%{transform:translate(${p.x}px,${p.y}px);animation-timing-function:step-end}`; });
   kf += `100%{transform:translate(${pos[0].x}px,${pos[0].y}px)}`;
@@ -382,7 +312,7 @@ function projects() {
   CSS.push(BLINK_CSS);
   body += `<g class="sel" style="transform:translate(${pos[0].x}px,${pos[0].y}px)">${r(0, 0, cw - 12, ch - 6, C.navy, 'opacity=".55"')}${r(0, 0, cw - 12, ch - 6, 'none', `stroke="${C.yellow}" stroke-dasharray="2 2"`)}</g>`;
   items.forEach((it, i) => {
-    const cx = gx0 + 6 + (i % 3) * cw, cy = gy0 - 2 + Math.floor(i / 3) * ch;
+    const cx = gx0 + 6 + (i % cols) * cw, cy = gy0 - 2 + Math.floor(i / cols) * ch;
     const id = uid();
     DEFS.push(`<clipPath id="g${id}"><rect x="${cx + 12}" y="${cy + 14}" width="64" height="64"/></clipPath>`);
     let cellSvg = raised(cx + 12, cy + 14, 64, 64, { fill: it.col, b: 2 }) + glyph(it.g, cx + 20, cy + 22, 6, it.ink || C.white);
@@ -393,8 +323,8 @@ function projects() {
     body += `<g class="pop" style="animation-delay:${f(i * 0.18)}s">${cellSvg}</g>`;
   });
   const sy = H - 30;
-  body += sunken(8, sy, 300, 22) + fixed(16, sy + 16, 13, 7, C.black, '6 object(s)');
-  body += sunken(312, sy, W - 320, 22) + fixed(320, sy + 16, 13, 7, C.black, 'more at mirimomekiku.space') + r(320 + 26 * 7 + 4, sy + 6, 7, 11, C.black, 'class="blink"');
+  body += sunken(8, sy, 140, 22) + fixed(16, sy + 16, 13, 7, C.black, '6 object(s)');
+  body += sunken(152, sy, W - 160, 22) + fixed(160, sy + 16, 13, 7, C.black, 'more at mirimomekiku.space') + r(160 + 26 * 7 + 4, sy + 6, 7, 11, C.black, 'class="blink"');
   return doc({
     w: W, h: H, body,
     title: 'Projects',
@@ -415,6 +345,15 @@ function about() {
     ['Backend & Databases', [['Laravel', '#FF2D20'], ['Node.js', '#6DA55F'], ['Fastify', '#e8e8f4'], ['PostgreSQL', '#4A7FB5'], ['MySQL', '#4479A1'], ['Prisma', '#3982CE'], ['Supabase', '#3ECF8E']]],
     ['Creative & UI/UX', [['Figma', '#F24E1E'], ['Aseprite', '#7D929E'], ['Photoshop', '#31A8FF'], ['Godot', '#478CBF']]],
   ];
+  const brandIcon = (name, fallback, x, y) => {
+    let out = r(x, y, 22, 22, C.midnight) + r(x, y, 22, 22, 'none', 'stroke="' + C.gray + '"');
+    const ic = ICONS[name];
+    if (!ic) return out + fixed(x + 3, y + 17, 15, 8, fallback, 'Ps');
+    let hex = '#' + ic.hex;
+    const n = parseInt(ic.hex, 16), lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+    if (lum < 0.3) hex = '#ffffff';
+    return out + '<path transform="translate(' + (x + 3) + ',' + (y + 3) + ') scale(0.67)" fill="' + hex + '" d="' + ic.path + '" style="shape-rendering:geometricPrecision"/>';
+  };
   const gbY = 42, wellTop = gbY + 24;
   const rx = 430, rw = 428, rInner = rx + 14, rMax = rx + rw - 12;
   // lay out the tags first: it decides the window height
@@ -423,11 +362,11 @@ function about() {
     labels.push({ label, y: y + 12 }); y += 22;
     let x = rInner;
     for (const [name, col] of list) {
-      const w = name.length * 7 + 32;
-      if (x + w > rMax) { x = rInner; y += 30; }
+      const w = Math.round(name.length * 7.6) + 46;
+      if (x + w > rMax) { x = rInner; y += 34; }
       tags.push({ name, col, x, y, w }); x += w + 6;
     }
-    y += 40;
+    y += 44;
   }
   const wellH = y - wellTop - 4, gbH = wellH + 32, H = gbY + gbH + 52;
   let body = windowFrame(0, 0, W, H, 'About_Me.txt - Notepad');
@@ -466,9 +405,9 @@ function about() {
   const slot = T0, T = tags.length * slot + 2.4;
   CSS.push('.hl{opacity:0;animation:hl ' + f(T) + 's infinite}@keyframes hl{0%{opacity:1}' + f(((slot * 2) / T) * 100) + '%,100%{opacity:0}}');
   tags.forEach((t, i) => {
-    body += raised(t.x, t.y, t.w, 24) + r(t.x + 7, t.y + 6, 12, 12, t.col) + r(t.x + 7, t.y + 6, 12, 12, 'none', 'stroke="#000" stroke-opacity=".5"');
-    body += fixed(t.x + 26, t.y + 17, 13, 7, C.black, t.name);
-    body += r(t.x - 1, t.y - 1, t.w + 2, 26, 'none', 'stroke="' + C.yellow + '" stroke-width="2" class="hl" style="animation-delay:' + f(i * slot) + 's"');
+    body += raised(t.x, t.y, t.w, 28) + brandIcon(t.name, t.col, t.x + 4, t.y + 3);
+    body += fixed(t.x + 33, t.y + 19, 14, 7.6, C.black, t.name);
+    body += r(t.x - 1, t.y - 1, t.w + 2, 30, 'none', 'stroke="' + C.yellow + '" stroke-width="2" class="hl" style="animation-delay:' + f(i * slot) + 's"');
   });
 
   const sy = H - 30;
@@ -486,19 +425,18 @@ function about() {
 // =====================================================================================
 function button(file, label, color, gname, ink = C.white) {
   begin();
-  const W = 200, H = 46;
-  CSS.push(`.ar{animation:ar 1s steps(1) infinite}@keyframes ar{0%{transform:translateX(0)}50%{transform:translateX(3px)}}`);
-  CSS.push(`.fc{animation:fc 2.4s steps(1) infinite}@keyframes fc{0%{opacity:1}50%{opacity:0}}`);
+  const W = 200, H = 60;
+  CSS.push('.ar{animation:ar 1s steps(1) infinite}@keyframes ar{0%{transform:translateX(0)}50%{transform:translateX(3px)}}');
+  CSS.push('.fc{animation:fc 2.4s steps(1) infinite}@keyframes fc{0%{opacity:1}50%{opacity:0}}');
   let body = raised(2, 2, W - 4, H - 4, { b: 2 });
-  body += raised(12, 9, 28, 28, { fill: color, b: 1 }) + glyph(gname, 17, 14, 2.25, ink);
-  body += fixed(50, 29, 16, 9, C.black, label) + fixed(50.6, 29, 16, 9, C.black, label);
-  body += `<g class="ar">${r(W - 28, 17, 3, 12, C.black)}${r(W - 25, 20, 3, 6, C.black)}${r(W - 22, 22, 2, 2, C.black)}</g>`;
-  body += r(8, 7, W - 16, H - 14, 'none', `stroke="${C.black}" stroke-dasharray="1 1" class="fc"`);
-  save(file, doc({ w: W, h: H, body, title: label, desc: `${label} button` }));
+  body += raised(14, 12, 36, 36, { fill: color, b: 2 }) + glyph(gname, 20, 18, 3, ink);
+  body += fixed(62, 37, 18, 10, C.black, label) + fixed(62.7, 37, 18, 10, C.black, label);
+  body += '<g class="ar">' + r(W - 30, 24, 3, 12, C.black) + r(W - 27, 27, 3, 6, C.black) + r(W - 24, 29, 2, 2, C.black) + '</g>';
+  body += r(8, 8, W - 16, H - 16, 'none', 'stroke="' + C.black + '" stroke-dasharray="1 1" class="fc"');
+  save(file, doc({ w: W, h: H, body, title: label, desc: label + ' button' }));
 }
 
 save('hero.svg', hero());
-save('stats.svg', stats());
 save('projects.svg', projects());
 save('about.svg', about());
 button('btn-portfolio.svg', 'Portfolio', C.green, 'globe');
