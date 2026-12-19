@@ -16,7 +16,7 @@
 
 <div align="center">
 
-<img src="assets/projects.svg" alt="Projects: AdaptiveHub LMS, Whipo, Retro 95 Launcher, Checkpoint, Yurlungr and AniESP32" width="100%">
+<img src="assets/projects.svg" alt="Projects: AdaptiveHub LMS, Whipo, Retro 95 Launcher, Checkpoint" width="100%">
 
 <br>
 
@@ -32,11 +32,10 @@
 <a href="https://adaptivehub.app">AdaptiveHub</a> ·
 <a href="https://whipo.ph">Whipo</a> ·
 <a href="https://play.google.com/store/apps/details?id=com.mirimomekiku.checkpoint">Checkpoint on Google Play</a> ·
-<a href="https://github.com/mirimomekiku/AniESP32">AniESP32</a> ·
 <a href="https://icons.mirimomekiku.space">Retro 95 icons</a> ·
 <a href="https://blockoid.mirimomekiku.space">Blockoid</a>
 <br>
-Retro 95 Launcher and Yurlungr are still private.
+Retro 95 Launcher is still private.
 </sub>
 
 </div>

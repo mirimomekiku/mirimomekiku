@@ -290,15 +290,13 @@ function projects() {
     { name: 'Whipo', d: ['Marketplace for trusted', 'local service providers.'], s: 'Flutter · GetX', col: C.green, g: 'house' },
     { name: 'Retro 95 Launcher', d: ['Android home launcher', 'with a Neo-95 look.'], s: 'Kotlin · Jetpack Compose', col: C.navy, g: 'grid' },
     { name: 'Checkpoint', d: ['Local-first game library', '& backlog tracker.'], s: 'Expo · React Native', col: C.purple, g: 'flag' },
-    { name: 'Yurlungr', d: ['Coding agents in your', 'pocket, on Android.'], s: 'Kotlin · Compose · ACP', col: C.maroon, g: 'prompt' },
-    { name: 'AniESP32', d: ['Pocket ninja-pet for the', 'ESP32 touchscreen.'], s: 'PlatformIO · Arduino', col: C.silver, g: 'ninja', ink: C.black },
   ];
-  const cols = 3, cw = 286, ch = 124, gx0 = 10, gy0 = 66, rows = 2;
+  const cols = 2, cw = 428, ch = 124, gx0 = 10, gy0 = 66, rows = 2;
   const H = gy0 + rows * ch + 40;
   let body = windowFrame(0, 0, W, H, 'Projects - C:\\mirimomekiku\\work');
   body += r(4, 34, W - 8, H - 38, C.silver) + menuBar(12, 34, ['File', 'Edit', 'View', 'Go', 'Help']);
   body += sunken(8, 58, W - 16, rows * ch + 12, { fill: C.midnight, b: 2 });
-  // selection highlight steps through the six items
+  // selection highlight steps through the items
   const pos = items.map((_, i) => ({ x: gx0 + 6 + (i % cols) * cw, y: gy0 - 2 + Math.floor(i / cols) * ch }));
   let kf = '';
   pos.forEach((p, i) => { kf += `${f((i / items.length) * 100)}%{transform:translate(${p.x}px,${p.y}px);animation-timing-function:step-end}`; });
@@ -320,12 +318,12 @@ function projects() {
     body += `<g class="pop" style="animation-delay:${f(i * 0.18)}s">${cellSvg}</g>`;
   });
   const sy = H - 30;
-  body += sunken(8, sy, 140, 22) + fixed(16, sy + 16, 13, 7, C.black, '6 object(s)');
+  body += sunken(8, sy, 140, 22) + fixed(16, sy + 16, 13, 7, C.black, items.length + ' object(s)');
   body += sunken(152, sy, W - 160, 22) + fixed(160, sy + 16, 13, 7, C.black, 'more at mirimomekiku.space') + r(160 + 26 * 7 + 4, sy + 6, 7, 11, C.black, 'class="blink"');
   return doc({
     w: W, h: H, body,
     title: 'Projects',
-    desc: 'An animated file-explorer window listing six projects: AdaptiveHub LMS, Whipo, Retro 95 Launcher, Checkpoint, Yurlungr and AniESP32, each with a pixel icon, a one-line description and its stack.',
+    desc: 'An animated file-explorer window listing four projects: AdaptiveHub LMS, Whipo, Retro 95 Launcher and Checkpoint, each with a pixel icon, a one-line description and its stack.',
   });
 }
 
