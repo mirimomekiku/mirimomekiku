@@ -370,6 +370,7 @@ function about() {
     [[['I am a passionate developer from the', Wt]], [['Philippines', Yl], [' building high-performance web', Wt]], [['and mobile experiences.', Wt]]],
     [[['I build ', Wt], ['mobile apps', Yl], [', web platforms and the', Wt]], [['APIs behind them with ', Wt], ['Flutter', Yl], [', ', Wt], ['React', Yl], [',', Wt]], [['TypeScript', Yl], [' and ', Wt], ['Laravel', Yl], [', from ', Wt], ['Cagayan de Oro', Yl], ['.', Wt]]],
     [[['Professionally since ', Wt], ['2023', Yl], [': freelance first,', Wt]], [['then ', Wt], ['Antimony Technologies', Yl], [' (Whipo) and', Wt]], [['Oronikola', Yl], [' (AdaptiveHub).', Wt]]],
+    [[['I work with ', Wt], ['AI coding agents', Yl], [' (', Wt], ['Claude', Yl], [', ', Wt], ['Codex', Yl], [',', Wt]], [['Gemini', Yl], [' and more) to draft, review and', Wt]], [['scaffold tests. I decide what gets built,', Wt]], [['check the output myself, and merge it.', Wt]]],
     [[['I care about ', Wt], ['performance', Yl], [', ', Wt], ['accessibility', Yl], [' and', Wt]], [['apps that still work ', Wt], ['offline', Yl], ['.', Wt]]],
   ];
   const bullets = [
