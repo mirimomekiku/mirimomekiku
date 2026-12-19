@@ -97,6 +97,7 @@ const GLYPH = {
   ninja: ['.######.', '########', '########', '#......#', '#.#..#.#', '########', '.######.', '........'],
   folder: ['.####...', '########', '#......#', '#......#', '#......#', '#......#', '#......#', '########'],
   globe: ['..####..', '.#.##.#.', '#..##..#', '########', '#..##..#', '#..##..#', '.#.##.#.', '..####..'],
+  pin: ['..####..', '.######.', '.##..##.', '.##..##.', '.######.', '..####..', '...##...', '....#...'],
   doc: ['######..', '#....##.', '#....###', '#.....#.', '#.###.#.', '#.....#.', '#.###.#.', '#######.'],
   heart: ['........', '.##..##.', '########', '########', '########', '.######.', '..####..', '...##...'],
   star: ['...##...', '...##...', '########', '.######.', '..####..', '.##..##.', '##....##', '#......#'],
@@ -223,18 +224,16 @@ function deskIcon({ x, y, label, color, g, delay = 0, sel = false, ink = C.white
 }
 const BLINK_CSS = `.blink{animation:blink 1.2s steps(1) infinite}@keyframes blink{0%{opacity:1}50%{opacity:0}}`;
 
-function taskbar(w, y, { task = 'mirimomekiku.exe', tray = 'PHT' } = {}) {
-  CSS.push(`.flag{animation:flag 4s steps(1) infinite}@keyframes flag{0%{opacity:1}25%{opacity:.55}50%{opacity:1}}`);
-  CSS.push(`.vol{animation:vol 1.4s steps(1) infinite}@keyframes vol{0%{transform:scaleY(1)}33%{transform:scaleY(.6)}66%{transform:scaleY(.85)}}`);
+function taskbar(w, y, { task = 'mirimomekiku.exe', place = 'Cagayan de Oro, Philippines', tray = 'UTC+8 · PHT' } = {}) {
+  CSS.push('.vol{animation:vol 1.4s steps(1) infinite}@keyframes vol{0%{transform:scaleY(1)}33%{transform:scaleY(.6)}66%{transform:scaleY(.85)}}');
   let out = raised(0, y, w, 40, { b: 1 }) + r(0, y + 1, w, 1, C.white);
-  out += raised(6, y + 6, 80, 29) + r(15, y + 12, 7, 7, C.red, 'class="flag"') + r(23, y + 12, 7, 7, C.lime, 'class="flag" style="animation-delay:-1s"') +
-    r(15, y + 20, 7, 7, C.blue, 'class="flag" style="animation-delay:-2s"') + r(23, y + 20, 7, 7, C.yellow, 'class="flag" style="animation-delay:-3s"') +
-    fixed(38, y + 26, 15, 8, C.black, 'Start') + fixed(38.6, y + 26, 15, 8, C.black, 'Start');
-  out += r(94, y + 6, 2, 29, C.gray) + r(96, y + 6, 1, 29, C.white);
-  out += sunken(102, y + 6, 176, 29, { fill: C.light }) + r(110, y + 14, 12, 12, C.navy) + r(112, y + 18, 8, 6, C.white) + fixed(128, y + 25, 13, 7.4, C.black, task);
-  const tw = 120, tx = w - tw - 6;
+  // location panel (replaces the Start button)
+  out += sunken(6, y + 6, 238, 29) + glyph('pin', 13, y + 11, 2, C.maroon) + fixed(36, y + 25, 13, 7.4, C.black, place);
+  out += r(252, y + 6, 2, 29, C.gray) + r(254, y + 6, 1, 29, C.white);
+  out += sunken(262, y + 6, 176, 29, { fill: C.light }) + r(270, y + 14, 12, 12, C.navy) + r(272, y + 18, 8, 6, C.white) + fixed(288, y + 25, 13, 7.4, C.black, task);
+  const tw = 150, tx = w - tw - 6;
   out += sunken(tx, y + 6, tw, 29);
-  for (let i = 0; i < 4; i++) out += `<g style="transform-origin:0 ${y + 27}px" class="vol"><rect x="${tx + 10 + i * 5}" y="${y + 27 - 4 - i * 3}" width="3" height="${4 + i * 3}" fill="${C.navy}" style="animation-delay:-${i * 0.35}s"/></g>`;
+  for (let i = 0; i < 4; i++) out += '<g style="transform-origin:0 ' + (y + 27) + 'px" class="vol"><rect x="' + (tx + 10 + i * 5) + '" y="' + (y + 27 - 4 - i * 3) + '" width="3" height="' + (4 + i * 3) + '" fill="' + C.navy + '" style="animation-delay:-' + (i * 0.35) + 's"/></g>';
   out += fixed(tx + 40, y + 25, 14, 8, C.black, tray);
   return out;
 }
@@ -273,7 +272,7 @@ function hero() {
   body += line(wy + 174, 16, 9, st('AdaptiveHub + Whipo', '[ SHIPPING ]', C.lime));
   body += line(wy + 198, 16, 9, st('Kotlin + Jetpack Compose', '[ LEARNING ]', C.cyan));
   body += line(wy + 222, 16, 9, st('Retro 95 Launcher', '[ BUILDING ]', C.yellow));
-  body += line(wy + 250, 16, 9, [{ t: 'C:\\> ', c: C.cyan }]) + r(tx + 5 * 9, wy + 250 - 14, 8, 16, C.yellow, 'class="blink"');
+  body += line(wy + 250, 16, 9, [{ t: 'C:\\> ', c: C.cyan }]) + r(tx + 5 * 9, wy + 250 - 14, 8, 16, C.yellow);
   body += taskbar(W, WALL);
   return doc({
     w: W, h: H, body,
