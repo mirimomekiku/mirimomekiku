@@ -403,91 +403,87 @@ function projects() {
 }
 
 // =====================================================================================
-// stack.svg  (two marquees running in opposite directions)
+// about.svg  (bio + tech stack in one window)
 // =====================================================================================
-function stack() {
+function about() {
   begin();
-  const W = 880, H = 190;
-  const row1 = [['Kotlin', '#7F52FF'], ['Jetpack Compose', '#4285F4'], ['Flutter', '#02569B'], ['Dart', '#0175C2'], ['React Native', '#61DAFB'], ['Expo', '#e8e8f4'], ['React', '#61DAFB'], ['Next.js', '#ffffff'], ['Vite', '#646CFF'], ['TypeScript', '#3178C6'], ['Tailwind', '#38B2AC']];
-  const row2 = [['Laravel', '#FF2D20'], ['Node.js', '#6DA55F'], ['Fastify', '#e8e8f4'], ['PostgreSQL', '#4A7FB5'], ['MySQL', '#4479A1'], ['Prisma', '#3982CE'], ['Supabase', '#3ECF8E'], ['Figma', '#F24E1E'], ['Aseprite', '#7D929E'], ['Photoshop', '#31A8FF'], ['Godot', '#478CBF']];
-  const adv = 8, padX = 46;
-  const build = (list, y) => {
-    let x = 0, out = '';
+  const W = 880, T0 = 0.16;
+  CSS.push(BLINK_CSS);
+  const cats = [
+    ['Mobile', [['Kotlin', '#7F52FF'], ['Jetpack Compose', '#4285F4'], ['Flutter', '#02569B'], ['Dart', '#0175C2'], ['React Native', '#61DAFB'], ['Expo', '#e8e8f4']]],
+    ['Frontend & Web', [['React', '#61DAFB'], ['Next.js', '#ffffff'], ['Vite', '#646CFF'], ['React Router', '#CA4245'], ['TypeScript', '#3178C6'], ['Tailwind', '#38B2AC']]],
+    ['Backend & Databases', [['Laravel', '#FF2D20'], ['Node.js', '#6DA55F'], ['Fastify', '#e8e8f4'], ['PostgreSQL', '#4A7FB5'], ['MySQL', '#4479A1'], ['Prisma', '#3982CE'], ['Supabase', '#3ECF8E']]],
+    ['Creative & UI/UX', [['Figma', '#F24E1E'], ['Aseprite', '#7D929E'], ['Photoshop', '#31A8FF'], ['Godot', '#478CBF']]],
+  ];
+  const gbY = 42, wellTop = gbY + 24;
+  const rx = 430, rw = 428, rInner = rx + 14, rMax = rx + rw - 12;
+  // lay out the tags first: it decides the window height
+  let y = wellTop + 14, tags = [], labels = [];
+  for (const [label, list] of cats) {
+    labels.push({ label, y: y + 12 }); y += 22;
+    let x = rInner;
     for (const [name, col] of list) {
-      const w = name.length * adv + padX;
-      out += raised(x, y, w, 34) + r(x + 8, y + 8, 18, 18, col) + r(x + 8, y + 8, 18, 18, 'none', `stroke="${C.black}" stroke-opacity=".5"`);
-      out += fixed(x + 33, y + 22, 14, adv, C.black, name);
-      x += w + 10;
+      const w = name.length * 7 + 32;
+      if (x + w > rMax) { x = rInner; y += 30; }
+      tags.push({ name, col, x, y, w }); x += w + 6;
     }
-    return { svg: out, width: x };
-  };
-  const a = build(row1, 0), b = build(row2, 0);
-  const dur = (wd) => f(wd / 38);
-  CSS.push(`@keyframes ml{from{transform:translateX(0)}to{transform:translateX(-${a.width}px)}}@keyframes mr{from{transform:translateX(-${b.width}px)}to{transform:translateX(0)}}`);
-  let body = windowFrame(0, 0, W, H, 'Programs - C:\\mirimomekiku\\stack');
+    y += 40;
+  }
+  const wellH = y - wellTop - 4, gbH = wellH + 32, H = gbY + gbH + 52;
+  let body = windowFrame(0, 0, W, H, 'About_Me.txt - Notepad');
   body += r(4, 34, W - 8, H - 38, C.silver);
-  body += sunken(8, 40, W - 16, 106, { fill: C.midnight, b: 2 });
-  DEFS.push(`<clipPath id="well"><rect x="12" y="44" width="${W - 24}" height="98"/></clipPath>`);
-  DEFS.push(`<linearGradient id="fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.midnight}"/><stop offset="1" stop-color="${C.midnight}" stop-opacity="0"/></linearGradient>`);
-  DEFS.push(`<linearGradient id="fr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.midnight}" stop-opacity="0"/><stop offset="1" stop-color="${C.midnight}"/></linearGradient>`);
-  body += `<g clip-path="url(#well)">`;
-  body += `<g transform="translate(0,52)"><g style="animation:ml ${dur(a.width)}s linear infinite">${a.svg}<g transform="translate(${a.width},0)">${a.svg}</g></g></g>`;
-  body += `<g transform="translate(0,98)"><g style="animation:mr ${dur(b.width)}s linear infinite">${b.svg}<g transform="translate(${b.width},0)">${b.svg}</g></g></g>`;
-  body += r(12, 44, 60, 98, 'url(#fl)') + r(W - 72, 44, 60, 98, 'url(#fr)') + `</g>`;
-  const sy = H - 36;
-  CSS.push(BLINK_CSS);
-  body += sunken(8, sy, W - 16, 24) + fixed(16, sy + 17, 13, 7, C.black, 'Loading stack') + fixed(16 + 13 * 7, sy + 17, 13, 7, C.black, '...', 'class="blink"');
+
+  // left: bio
+  const lx = 14, lw = 404;
+  body += groupbox(lx, gbY, lw, gbH, 'Hello, world');
+  body += sunken(lx + 8, wellTop, lw - 16, wellH, { fill: C.midnight, b: 2 });
+  const tx = lx + 24, adv = 7.6;
+  const seg = (x, yy, parts, size = 14) => { let cx = x, o = ''; for (const [t, c] of parts) { o += fixed(cx, yy, size, adv, c, t); cx += t.length * adv; } return o; };
+  let ly = wellTop + 30;
+  body += seg(tx, ly, [['I am a passionate developer from the', C.white]]);
+  body += seg(tx, ly + 20, [['Philippines', C.yellow], [' building high-performance web', C.white]]);
+  body += seg(tx, ly + 40, [['and mobile experiences.', C.white]]);
+  const bullets = [
+    ['folder', C.cyan, [['Working on ', C.white], ['AdaptiveHub / Whipo', C.yellow]], null],
+    ['grid', C.lime, [['Building ', C.white], ['Retro 95 Launcher', C.yellow]], 'Android home launcher, Neo-95 look'],
+    ['prompt', C.magenta, [['Mastering ', C.white], ['Kotlin', C.yellow], [' + ', C.white], ['Jetpack Compose', C.yellow]], null],
+    ['heart', C.red, [['Love ', C.white], ['pixel art', C.yellow], [' and ', C.white], ['game design', C.yellow]], null],
+  ];
+  CSS.push('.bl{animation:bl 2.4s steps(1) infinite}@keyframes bl{0%{opacity:1}50%{opacity:.25}}');
+  let by = ly + 78;
+  bullets.forEach(([g, col, parts, sub], i) => {
+    body += '<g class="bl" style="animation-delay:-' + f(i * 0.6) + 's">' + glyph(g, tx, by - 12, 2, col) + '</g>';
+    body += seg(tx + 26, by, parts);
+    if (sub) { body += seg(tx + 26, by + 18, [[sub, C.mutedD]], 13); by += 18; }
+    by += 28;
+  });
+  body += seg(tx, wellTop + wellH - 14, [['C:\\> ', C.cyan]]) + r(tx + 5 * adv + 2, wellTop + wellH - 26, 8, 14, C.yellow, 'class="blink"');
+
+  // right: stack
+  body += groupbox(rx - 8, gbY, rw + 16 - 0, gbH, 'Tech stack');
+  body += sunken(rx, wellTop, rw, wellH, { fill: C.midnight, b: 2 });
+  labels.forEach((l) => { body += fixed(rInner, l.y, 14, 8, C.cyan, l.label); });
+  const slot = T0, T = tags.length * slot + 2.4;
+  CSS.push('.hl{opacity:0;animation:hl ' + f(T) + 's infinite}@keyframes hl{0%{opacity:1}' + f(((slot * 2) / T) * 100) + '%,100%{opacity:0}}');
+  tags.forEach((t, i) => {
+    body += raised(t.x, t.y, t.w, 24) + r(t.x + 7, t.y + 6, 12, 12, t.col) + r(t.x + 7, t.y + 6, 12, 12, 'none', 'stroke="#000" stroke-opacity=".5"');
+    body += fixed(t.x + 26, t.y + 17, 13, 7, C.black, t.name);
+    body += r(t.x - 1, t.y - 1, t.w + 2, 26, 'none', 'stroke="' + C.yellow + '" stroke-width="2" class="hl" style="animation-delay:' + f(i * slot) + 's"');
+  });
+
+  const sy = H - 30;
+  body += sunken(8, sy, 300, 22) + fixed(16, sy + 16, 13, 7, C.black, 'Software Developer · Philippines');
+  body += sunken(312, sy, W - 320, 22) + fixed(320, sy + 16, 13, 7, C.black, 'mirimomekiku.space') + r(320 + 18 * 7 + 4, sy + 6, 7, 11, C.black, 'class="blink"');
   return doc({
     w: W, h: H, body,
-    title: 'Tech stack',
-    desc: 'Two scrolling rows of program buttons: Kotlin, Jetpack Compose, Flutter, Dart, React Native, Expo, React, Next.js, Vite, TypeScript, Tailwind, Laravel, Node.js, Fastify, PostgreSQL, MySQL, Prisma, Supabase, Figma, Aseprite, Photoshop and Godot.',
+    title: 'About me and tech stack',
+    desc: 'A notepad-style window. Left: I am a passionate developer from the Philippines building high-performance web and mobile experiences; working on AdaptiveHub and Whipo, building Retro 95 Launcher, mastering Kotlin and Jetpack Compose, and loving pixel art and game design. Right: tech stack. Mobile: Kotlin, Jetpack Compose, Flutter, Dart, React Native, Expo. Frontend and web: React, Next.js, Vite, React Router, TypeScript, Tailwind. Backend and databases: Laravel, Node.js, Fastify, PostgreSQL, MySQL, Prisma, Supabase. Creative and UI/UX: Figma, Aseprite, Photoshop, Godot.',
   });
 }
 
 // =====================================================================================
-// footer.svg
+// link buttons
 // =====================================================================================
-function footer() {
-  begin();
-  const W = 880, H = 232, WALL = 192, T = 6;
-  CSS.push(BLINK_CSS);
-  let body = wallpaper(W, WALL, 1995, { stars: 40, clouds: 2 });
-  const w = 520, h = 138, x = (W - w) / 2, y = 24;
-  body += windowFrame(x, y, w, h, 'mirimomekiku.space');
-  body += r(x + 4, y + 34, w - 8, h - 38, C.silver);
-  body += glyph('heart', x + 24, y + 48, 5, C.red);
-  body += fixed(x + 80, y + 64, 17, 9.4, C.black, 'Thanks for stopping by!');
-  body += fixed(x + 80, y + 86, 14, 7.6, C.dark, 'It is now safe to keep scrolling.');
-  // segmented progress bar
-  const px = x + 24, py = y + 100, pw = w - 48 - 130, segs = 20;
-  body += sunken(px, py, pw, 22);
-  const sw = (pw - 8) / segs;
-  CSS.push(`@keyframes pg{0%{transform:translateX(0);animation-timing-function:steps(${segs},end)}80%,100%{transform:translateX(${pw}px)}}`);
-  let blocks = '';
-  for (let i = 0; i < segs; i++) blocks += r(px + 4 + i * sw + 1, py + 4, sw - 2, 14, C.navy);
-  DEFS.push(`<clipPath id="pbar"><rect x="${px + 3}" y="${py + 3}" width="${pw - 6}" height="16"/></clipPath>`);
-  body += blocks + `<g clip-path="url(#pbar)">${r(px + 3, py + 3, pw - 6, 16, C.white, `style="animation:pg ${T}s infinite;transform:translateX(${pw}px)"`)}</g>`;
-  body += raised(x + w - 24 - 108, py - 2, 108, 26) + fixed(x + w - 24 - 108 + 24, py + 16, 14, 8, C.black, 'Visit') + r(x + w - 24 - 108 + 12, py + 6, 6, 12, C.black, 'class="blink"');
-  body += taskbar(W, WALL, { task: 'mirimomekiku.space', tray: 'PHT' });
-  return doc({
-    w: W, h: H, body,
-    title: 'Thanks for stopping by',
-    desc: 'A Windows 95 dialog with a heart that says thanks for stopping by, an animated loading bar and a Visit button, above a taskbar.',
-  });
-}
-
-// =====================================================================================
-// section headers + link buttons
-// =====================================================================================
-function header(file, text) {
-  begin();
-  const W = 880, H = 34;
-  CSS.push(BLINK_CSS);
-  let body = raised(0, 0, W, H, { b: 2 }) + titleBar(4, 4, W - 8, text, { h: 26 });
-  const x = 4 + 28 + text.length * 8 + 4;
-  body += r(x, 11, 8, 14, C.yellow, 'class="blink"');
-  save(file, doc({ w: W, h: H, body, title: text, desc: `Section header: ${text}` }));
-}
 function button(file, label, color, gname, ink = C.white) {
   begin();
   const W = 200, H = 46;
@@ -504,9 +500,7 @@ function button(file, label, color, gname, ink = C.white) {
 save('hero.svg', hero());
 save('stats.svg', stats());
 save('projects.svg', projects());
-save('stack.svg', stack());
-save('footer.svg', footer());
-header('h-about.svg', 'About_Me.txt - Notepad');
+save('about.svg', about());
 button('btn-portfolio.svg', 'Portfolio', C.green, 'globe');
 button('btn-cv.svg', 'CV.pdf', C.maroon, 'doc');
 button('btn-linkedin.svg', 'LinkedIn', C.navy, 'star');
