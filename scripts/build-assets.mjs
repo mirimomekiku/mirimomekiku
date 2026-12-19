@@ -376,10 +376,10 @@ function about() {
   const bullets = [
     ['folder', C.cyan, [['Working on ', Wt], ['AdaptiveHub / Whipo', Yl]], null],
     ['grid', C.lime, [['Building ', Wt], ['Retro 95 Launcher', Yl]], 'Android home launcher, Neo-95 look'],
-    ['prompt', C.magenta, [['Mastering ', Wt], ['Kotlin', Yl], [' + ', Wt], ['Jetpack Compose', Yl]], null],
-    ['heart', C.red, [['Love ', Wt], ['pixel art', Yl], [' and ', Wt], ['game design', Yl]], null],
+    ['prompt', C.magenta, [['Building with ', Wt], ['AI coding agents', Yl]], 'Claude, Codex, Gemini, Qwen, DeepSeek'],
+    ['star', C.cyan, [['Trying out ', Wt], ['agent harnesses', Yl]], 'OpenCode, Cline, Hermes, LangGraph'],
   ];
-  const leftNeed = 30 + paras.reduce((a, p) => a + p.length * 20 + 12, 0) + 8 + bullets.length * 28 + 18 + 40;
+  const leftNeed = 30 + paras.reduce((a, p) => a + p.length * 20 + 12, 0) + 8 + bullets.length * 28 + bullets.filter((x) => x[3]).length * 18 + 40;
   const wellH = Math.max(y - wellTop - 4, leftNeed), gbH = wellH + 32, H = gbY + gbH + 52;
   let body = windowFrame(0, 0, W, H, 'About_Me.txt - Notepad');
   body += r(4, 34, W - 8, H - 38, C.silver);
